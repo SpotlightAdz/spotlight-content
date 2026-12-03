@@ -39,6 +39,16 @@ The bar: every post should look like it came from a top agency's own account, no
 - Bidi: don't put "/" or parentheses next to Latin inside Arabic body copy ("(POS)", "بـ /"): they reorder. Use "POS · …" in a sub-line instead.
 - Emoji don't render in Readex: never put emoji in on-screen text.
 
+## v7 kit (3 Dec 2026)
+
+- `brand.tsx`: `Notif` (dark-glass iOS notification for phone lock screens: reminders, confirmations), `Toggle` (settings switch, aurora when on: "turn this on" beats, automation), `StarRow` (5 stars filling: reviews), `MonthGrid` (RTL month calendar with coloured content pills: planning/BTS), `SwatchRow` (brand colours with hex codes: branding), `Embers` (rising sparks: grills, food, heat), `PassCard` (membership card with aurora rim + sheen: premium packs/offers). New icons: `bell`, `calendar`, `repeat`, `flame`, `crown`, `brush`, `megaphone`.
+- Dec w2 reels: `AutoTasks` (AI automation: reminder notifications, paper order ticket + stamp, review stars, editorial toggles), `GrillRules` (Khay Ahmed result: 3D "35.6K" + embers, result card, paper skewers + sizzle waveform, two characters, editor timeline where the best clip slides to second 1), `PlanMonth` (BTS: month grid hook, last-month bars with keep/drop stamps, hook sticky notes, editorial week roles, shot list), `PovLogo` (fictional "NOUR" clip-art logo failing on story / sign / card, then an editorial brand-system sheet), `VipPack` (3D "24", VIP pass card, paper strategy board, ads dashboard, editorial price). Carousels in `src/carousels/D2Carousels.tsx` (`BrandKit` steps + checklist slide, `SystemsCase` client slides with a 270 px proof number).
+- `Hero3DText` with 5 characters ("35.6K"): `size` ≤ 0.95 or the extrusion clips both frame edges.
+- `FitLine` can still come out edge-to-edge on the first frames of a still render (font measured before load): for hook lines that must be exact, use a plain div with a fixed size (≈82 px for 20 Arabic characters).
+- Sticky notes / headlines: don't start an Arabic line with "POV:" inside a scrap (bidi puts the colon first); keep POV in its own `Tag`.
+- Characters on caption scenes: `y ≈ 1100` at scale 0.68–0.72 keeps feet clear of the captions (1230 was too low with two characters side by side).
+- Metricool: two networks per post count twice against the plan's monthly post limit. If posts come back with "You have reached your Metricool account limit", stop and tell the owner; don't keep creating posts that will fail.
+
 ## Mixed-media montage (owner's direction, 15 Nov 2026): switch medium every scene
 
 The owner wants reels where the viewer never gets bored: **each scene uses a different medium**, all inside the Sunlit look. Reference: `src/reels/BchhalMontage.tsx`.

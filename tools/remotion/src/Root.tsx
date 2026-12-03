@@ -41,6 +41,18 @@ import T4 from "./reels/T4.json";
 import { ReportPack } from "./reels/ReportPack";
 import T5 from "./reels/T5.json";
 
+import { AutoTasks } from "./reels/AutoTasks";
+import U1 from "./reels/U1.json";
+import { GrillRules } from "./reels/GrillRules";
+import U2 from "./reels/U2.json";
+import { PlanMonth } from "./reels/PlanMonth";
+import U3 from "./reels/U3.json";
+import { PovLogo } from "./reels/PovLogo";
+import U4 from "./reels/U4.json";
+import { VipPack } from "./reels/VipPack";
+import U5 from "./reels/U5.json";
+import { BrandKit, BRANDKIT_SLIDES, SystemsCase, SYSTEMS_SLIDES } from "./carousels/D2Carousels";
+
 export const Root: React.FC = () => (
   <>
     <Composition id="RestaurantMistakes" component={RestaurantMistakes} durationInFrames={Math.round(R.total * 30)} fps={30} width={1080} height={1920} />
@@ -69,5 +81,12 @@ export const Root: React.FC = () => (
     <Composition id="ReportPack" component={ReportPack} durationInFrames={Math.round(T5.total * 30)} fps={30} width={1080} height={1920} />
     <Composition id="WaSettings" component={WaSettings} durationInFrames={WA_SLIDES} fps={30} width={1080} height={1350} />
     <Composition id="CaftanCase" component={CaftanCase} durationInFrames={CAFTAN_SLIDES} fps={30} width={1080} height={1350} />
+    <Composition id="AutoTasks" component={AutoTasks} durationInFrames={Math.round(U1.total * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="GrillRules" component={GrillRules} durationInFrames={Math.round(U2.total * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="PlanMonth" component={PlanMonth} durationInFrames={Math.round(U3.total * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="PovLogo" component={PovLogo} durationInFrames={Math.round(U4.total * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="VipPack" component={VipPack} durationInFrames={Math.round(U5.total * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="BrandKit" component={BrandKit} durationInFrames={BRANDKIT_SLIDES} fps={30} width={1080} height={1350} />
+    <Composition id="SystemsCase" component={SystemsCase} durationInFrames={SYSTEMS_SLIDES} fps={30} width={1080} height={1350} />
   </>
 );

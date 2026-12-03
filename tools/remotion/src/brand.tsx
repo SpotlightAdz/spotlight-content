@@ -288,6 +288,13 @@ export const ICON: Record<string, string[]> = {
   store: ["M3 9l1.5-5h15L21 9", "M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z", "M5 13v8h14v-8M10 21v-5h4v5"],
   card: ["M2 5h20v14H2z", "M2 10h20M6 15h4"],
   box: ["M21 8l-9-5-9 5 9 5 9-5z", "M3 8v8l9 5 9-5V8M12 13v8"],
+  bell: ["M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9", "M13.7 21a2 2 0 0 1-3.4 0"],
+  calendar: ["M3 5h18v16H3z", "M3 10h18M8 3v4M16 3v4"],
+  repeat: ["M17 1l4 4-4 4", "M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4", "M21 13v2a4 4 0 0 1-4 4H3"],
+  flame: ["M12 22c4 0 7-2.7 7-7 0-4-3-6-4-9-1 2-2 3-3.5 3.5C11 7 11 4 9 2 8 6 5 8.5 5 13.5 5 18.5 8 22 12 22z"],
+  crown: ["M3 18h18M4 8l4 4 4-7 4 7 4-4-2 10H6z"],
+  brush: ["M9.1 14.9 20 4l-1-1L8 13.9", "M7 14a3 3 0 0 0-3 3c0 1.5-1 2.5-2 3 1 .5 3 1 5 0a3 3 0 0 0 0-6z"],
+  megaphone: ["M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z", "M15 8a5 5 0 0 1 0 8M18 5a9 9 0 0 1 0 14"],
 };
 export const LineIcon: React.FC<{ name: string; size?: number; color?: string; sw?: number; fill?: string }> = ({ name, size = 44, color = C.ink, sw = 2, fill = "none" }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke={color} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round">{ICON[name].map((d, i) => <path key={i} d={d} />)}</svg>
@@ -529,3 +536,117 @@ export const PollSticker: React.FC<{ q: string; a: string; b: string; p: number;
     ))}
   </div>
 );
+
+// =====================================================================
+// v7 kit (3 Dec 2026): notification banner, toggle, star rating, month grid, colour swatches, embers, pass card.
+// =====================================================================
+
+// iOS-style notification banner (dark glass, for phone lock screens). p = entrance 0..1 (slides down + fades).
+export const Notif: React.FC<{ p: number; title: string; body: string; time?: string; icon?: string; color?: string; w?: number }> = ({ p, title, body, time = "now", icon = "bell", color = C.cya, w = 400 }) => (
+  <div dir="rtl" style={{ width: w, padding: "16px 18px", borderRadius: 26, background: "rgba(40,38,52,.82)", border: "1px solid rgba(255,255,255,.14)", boxShadow: "0 14px 30px rgba(0,0,0,.35)",
+    display: "flex", gap: 14, alignItems: "flex-start", opacity: Math.min(1, p * 1.5), transform: `translateY(${(1 - p) * -40}px) scale(${0.94 + 0.06 * p})` }}>
+    <div style={{ width: 52, height: 52, borderRadius: 14, background: color, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><LineIcon name={icon} size={30} color="#fff" sw={2.4} /></div>
+    <div style={{ flex: 1, minWidth: 0 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+        <span style={{ fontFamily: AR, fontWeight: 700, fontSize: 24, color: "#fff" }}>{title}</span>
+        <span dir="ltr" style={{ fontFamily: SG, fontWeight: 500, fontSize: 18, color: "rgba(255,255,255,.5)" }}>{time}</span>
+      </div>
+      <div style={{ fontFamily: AR, fontWeight: 500, fontSize: 22, lineHeight: 1.4, color: "rgba(255,255,255,.85)", marginTop: 4 }}>{body}</div>
+    </div>
+  </div>
+);
+
+// Settings toggle (on = aurora track, knob slides). v 0..1.
+export const Toggle: React.FC<{ v: number; size?: number }> = ({ v, size = 1 }) => (
+  <div style={{ position: "relative", width: 110 * size, height: 62 * size, borderRadius: 31 * size, background: v > 0.5 ? AURORA : "rgba(26,18,34,.18)", transition: "none", flexShrink: 0 }}>
+    <div style={{ position: "absolute", top: 5 * size, left: (5 + 48 * v) * size, width: 52 * size, height: 52 * size, borderRadius: 26 * size, background: "#fff", boxShadow: "0 4px 10px rgba(0,0,0,.2)" }} />
+  </div>
+);
+
+// Five stars that fill one by one. p 0..1 over the whole row.
+export const StarRow: React.FC<{ p: number; size?: number; color?: string }> = ({ p, size = 70, color = C.yel }) => (
+  <div dir="ltr" style={{ display: "flex", gap: size * 0.18, justifyContent: "center" }}>
+    {[0, 1, 2, 3, 4].map((i) => {
+      const q = interpolate(p, [i * 0.16, i * 0.16 + 0.2], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+      return <div key={i} style={{ transform: `scale(${0.7 + 0.3 * q + Math.sin(q * Math.PI) * 0.25})` }}><LineIcon name="star" size={size} color={q > 0.5 ? color : "rgba(26,18,34,.25)"} fill={q > 0.5 ? color : "none"} sw={1.6} /></div>;
+    })}
+  </div>
+);
+
+// Month calendar (7 cols, RTL week starting Monday). cells: label per day (or ""), colours by label. p reveals cells in order.
+export const MonthGrid: React.FC<{ cells: string[]; colors: Record<string, string>; p: number; w?: number; days?: string[] }> = ({ cells, colors, p, w = 900, days = ["ن", "ث", "ر", "خ", "ج", "س", "ح"] }) => {
+  const cw = (w - 6 * 12) / 7;
+  return (
+    <div dir="rtl" style={{ width: w }}>
+      <div style={{ display: "grid", gridTemplateColumns: `repeat(7, ${cw}px)`, gap: 12, marginBottom: 12 }}>
+        {days.map((d) => <div key={d} style={{ textAlign: "center", fontFamily: AR, fontWeight: 700, fontSize: 26, color: C.muted }}>{d}</div>)}
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: `repeat(7, ${cw}px)`, gap: 12 }}>
+        {cells.map((c, i) => {
+          const q = interpolate(p, [i / cells.length * 0.8, i / cells.length * 0.8 + 0.2], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+          return (
+            <div key={i} style={{ height: cw * 0.95, borderRadius: 18, background: "rgba(255,255,255,.7)", border: "1.5px solid rgba(255,255,255,.95)", position: "relative", overflow: "hidden" }}>
+              <div dir="ltr" style={{ position: "absolute", top: 8, left: 10, fontFamily: SG, fontWeight: 700, fontSize: 20, color: C.muted }}>{i + 1}</div>
+              {c && <div style={{ position: "absolute", left: 8, right: 8, bottom: 10, height: cw * 0.36, borderRadius: 10, background: colors[c] || C.pink, opacity: q, transform: `scaleX(${q})`, transformOrigin: "right",
+                display: "flex", alignItems: "center", justifyContent: "center", fontFamily: AR, fontWeight: 700, fontSize: Math.min(20, cw * 0.18), color: "#fff", whiteSpace: "nowrap" }}>{c}</div>}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+// Brand colour swatches with hex codes (branding scenes). p staggers them in.
+export const SwatchRow: React.FC<{ colors: string[]; p: number; size?: number; names?: string[] }> = ({ colors, p, size = 170, names }) => (
+  <div dir="ltr" style={{ display: "flex", gap: 22, justifyContent: "center" }}>
+    {colors.map((c, i) => {
+      const q = interpolate(p, [i * 0.15, i * 0.15 + 0.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
+      return (
+        <div key={i} style={{ width: size, opacity: q, transform: `translateY(${(1 - q) * 40}px)` }}>
+          <div style={{ height: size, borderRadius: 26, background: c, boxShadow: `0 18px 40px ${c}55`, border: "2px solid rgba(255,255,255,.7)" }} />
+          <div style={{ fontFamily: SG, fontWeight: 700, fontSize: 24, color: C.ink, marginTop: 12, textAlign: "center", letterSpacing: 1 }}>{c.toUpperCase()}</div>
+          {names && <div dir="rtl" style={{ fontFamily: AR, fontWeight: 600, fontSize: 24, color: C.muted, textAlign: "center" }}>{names[i]}</div>}
+        </div>
+      );
+    })}
+  </div>
+);
+
+// Warm embers rising (deterministic particles): grills, fire, heat. Full-frame layer.
+export const Embers: React.FC<{ n?: number; o?: number; top?: number }> = ({ n = 28, o = 1, top = 1500 }) => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", opacity: o }}>
+      {[...Array(n)].map((_, i) => {
+        const sp = 2.2 + (i % 5) * 0.7, life = 900;
+        const yy = top - ((f * sp + i * 137) % life);
+        const xx = 80 + ((i * 211) % 920) + Math.sin(f / 14 + i) * 26;
+        const r = 4 + (i % 4) * 2.5;
+        const fade = Math.min(1, (top - yy) / 120) * Math.max(0, (yy - (top - life)) / life);
+        return <div key={i} style={{ position: "absolute", left: xx, top: yy, width: r * 2, height: r * 2, borderRadius: r, background: i % 3 ? C.yel : C.red, boxShadow: `0 0 ${r * 4}px ${i % 3 ? C.yel : C.ora}`, opacity: fade * 0.85 }} />;
+      })}
+    </AbsoluteFill>
+  );
+};
+
+// Membership pass card (credit-card ratio) with aurora rim and a moving sheen. p = entrance; tilt in degrees.
+export const PassCard: React.FC<{ p: number; title: string; sub?: string; tilt?: number; w?: number }> = ({ p, title, sub, tilt = 0, w = 760 }) => {
+  const f = useCurrentFrame();
+  const sheen = ((f * 2.2) % 260) - 80;
+  return (
+    <div style={{ width: w, height: w * 0.63, borderRadius: 44, padding: 5, background: AURORA, boxShadow: "0 60px 120px rgba(123,60,242,.35), 0 20px 40px rgba(90,50,40,.2)", opacity: p,
+      transform: `perspective(1800px) rotateY(${tilt + (1 - p) * -40}deg) rotateX(${(1 - p) * 20}deg) translateY(${(1 - p) * 120}px)` }}>
+      <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 40, overflow: "hidden", background: "linear-gradient(150deg,#221A2C,#0E0B14)" }}>
+        <div style={{ position: "absolute", inset: 0, background: `linear-gradient(115deg, transparent ${sheen}%, rgba(255,255,255,.16) ${sheen + 10}%, transparent ${sheen + 22}%)` }} />
+        <div style={{ position: "absolute", top: 44, left: 50, display: "flex", alignItems: "center", gap: 14 }}>
+          <Img src={staticFile("logo.webp")} style={{ width: 54, height: 54 }} />
+          <span style={{ fontFamily: SG, fontWeight: 700, fontSize: 32, color: "#fff" }}>Spotlight Adz</span>
+        </div>
+        <div style={{ position: "absolute", top: 50, right: 50 }}><LineIcon name="crown" size={56} color={C.yel} sw={2.2} /></div>
+        <div style={{ position: "absolute", left: 50, bottom: 46, fontFamily: SG, fontWeight: 700, fontSize: w * 0.2, lineHeight: 1, letterSpacing: -4 }}><Grad g={AURORA}>{title}</Grad></div>
+        {sub && <div dir="rtl" style={{ position: "absolute", right: 50, bottom: 56, fontFamily: AR, fontWeight: 600, fontSize: 34, color: "rgba(255,255,255,.7)" }}>{sub}</div>}
+      </div>
+    </div>
+  );
+};
