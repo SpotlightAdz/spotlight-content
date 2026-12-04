@@ -1,0 +1,82 @@
+# Director's checklist for Spotlight reels
+
+Read this before scripting a reel, and again before the full render. It is distilled from the vendored skills
+below; open them when a decision needs more depth. It sits above STYLE.md: STYLE says how our pieces look,
+this says how to decide what a good video is.
+
+Sources (all MIT or CC0, text only, vendored 4 Dec 2026):
+- `motion-direction/` (iart-ai): `motion-art-direction` (motion language, restraint), `shot-composition`
+  (focal point, depth layers, camera), `beat-sync-editing`, `animation-principles`, `color-motion`,
+  `motion-background`.
+- `video-editor/` (kmilo93sd): pacing and cuts, hook and retention, on-screen text, audio and SFX,
+  `review-checklist.md`. Its 52 MB CC0 sound library is not vendored: `git clone --depth 1
+  https://github.com/kmilo93sd/agent-video-editor` at run time and read `library/LICENSES.md` before using a file.
+- `lottie-motion/` (LottieFiles): `director/` (decision framework, emotion mapping, choreography, Disney principles).
+- `cinematic-film/` (PKSMR): creative direction, motion techniques, storyboard and QA templates.
+- `howseen-motion/` (Howseen): a code-only motion pipeline's lessons, including the two-critic review.
+- `awesome-video-skills/` (CC0): an index of 180 video skill repos, graded, for looking further.
+
+## 1. Before any frame: the direction brief (write it in the reel's header comment)
+
+1. **One message** in one Darija sentence, and who should receive it when it is sent ("mol r-restaurant").
+2. **Tone cell**: calm or kinetic × soft or sharp. Pick one and commit. Our defaults: results and offers =
+   calm-soft ("Premium"); mistakes and POV = kinetic-sharp ("Energetic"); BTS = kinetic-soft.
+3. **Motion language**, one choice per row, reused in every shot:
+   | Row | Premium | Energetic |
+   |---|---|---|
+   | Easing | `bezier(0.4,0,0.2,1)` in, `(0.16,1,0.3,1)` out | expo-out, small overshoot |
+   | Base unit | 0.4 s (big moves 0.8 s, micro 0.2 s) | 0.2 s (big 0.4 s) |
+   | Transition family | match cut + crossfade / camera push through | hard cut + whip |
+   | Stagger | 80 ms | 50 ms |
+   | Intensity | travel ≤ 40 px, scale 0.96→1, no overshoot | travel ≤ 120 px, overshoot ≤ 15% |
+   | Hold | ≥ 0.4 s still after each landing | ≥ 0.2 s |
+   Two eases maximum. A third must justify itself.
+4. **Energy map** across the timeline: low open is NOT allowed on Reels (frame 0 is the hook), so: hook peak →
+   dip (problem) → build (beats) → peak (payoff) → settled CTA hold.
+5. **Chapter colours**: give the problem and the solution different grades (e.g. charcoal + red glow for the
+   problem, cream/lavender for the answer). The colour change tells the story before the words do.
+
+## 2. Each shot
+
+- **One hero per frame.** Rank every element hero / support / texture. If two compete, demote one.
+- **≤ 3 elements on screen** besides captions and the brand chip. Characters, 3D blobs, stamps, tags and
+  glass cards are all elements. Subtraction is the senior move: list what stays still.
+- **Focal point on a thirds power point** (33% / 67%), not everything centred. Negative space is an element.
+- **Depth**: background = ambient (0.1–0.3× parallax, low contrast, may blur), midground = support (0.5–0.7×),
+  foreground = hero (1.0–1.5×). Text can sit between layers (behind a cloud, in front of the field).
+- **One camera move per beat** (push, pull, pan or parallax), 0.8–2 s, eased in-out. Never push + pan + rotate
+  together; never zoom in then out back-to-back.
+- **Enter and exit directions mean something**: forward = right-to-left in our RTL world; things that leave
+  exit faster than they entered (×1.5).
+- **No frozen frame except the final hold**: keep a micro drift alive. The next shot enters already moving.
+- **On-screen text lasts ≥ max(1.5 s, words × 0.33 s + 0.5 s)**, ≥ 40 px tall, contrast ≥ 4.5:1, inside the
+  safe zone. Never loop-animate text someone is still reading.
+- **One "wow" moment per reel.** A second one cancels the first.
+
+## 3. Edit and pace
+
+- Something new every 2–3 s (cut, punch-in, graphic, text); a shot that carries text never < 2 s, none > 4 s
+  unless it is the payoff hold. Vary it: quick runs, then one longer hold where the point lands.
+- A cut must remove dead time, change the information or follow an action. Otherwise it is noise.
+- Cut on the voice's pauses (we already do) and land the key visual on a music beat or the drop.
+- Elements appear when the voice names them and leave soon after their last phrase.
+
+## 4. Sound
+
+- Voice intelligible everywhere; music ≥ 15 dB under the voice while it speaks (editor practice is 18–25 dB;
+  social reels run a bit hotter, never under 12). -14 LUFS, true peak ≤ -1 dBTP.
+- SFX confirm something on screen, never cover a key word, and the same sound never more than 3 times in a row.
+- Music never drops to digital silence except the deliberate pre-CTA drop-out.
+
+## 5. Review: two critics, default reject
+
+After the key-frame stills (and again on a draft render, judging rhythm not sharpness), start **two separate
+read-only sub-agents that did not make the reel**:
+- **Motion critic**: gets the contact sheet + one frame every 0.5 s around each cut and the direction brief.
+  Checks the motion language is obeyed, one hero per frame, holds, stillness, pacing against section 3.
+- **Design critic**: gets the key frames + STYLE.md. Checks hierarchy, ≤ 3 elements, focal point, type, colour
+  chapters, safe zones, text read time.
+Both start from "reject" and must name what would make them accept. Fix, re-render stills, ask again. Then
+compare side by side with the current reference reel (the "dreamworld" AI-script reel the owner shared on
+4 Dec 2026: dreamy plates, text between depth layers, design-tool chips, one idea per beat). If ours looks
+busier or flatter, it is not done.

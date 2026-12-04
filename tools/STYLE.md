@@ -2,6 +2,10 @@
 
 The bar: every post should look like it came from a top agency's own account, not from a template. If a frame would not survive a designer's critique, it does not ship.
 
+## Direction (read first)
+
+- **`tools/skills/DIRECTION.md` is the judgment layer above this file**: the per-reel direction brief (tone cell, motion language, energy map, colour chapters), one hero and ≤ 3 elements per shot, depth layers, one camera move per beat, text read time, pacing, sound, and the two-critic default-reject review. Read it before scripting every reel and again before the full render. The vendored skills it draws on live in `tools/skills/` (motion-direction, video-editor, lottie-motion, cinematic-film, howseen-motion, awesome-video-skills).
+
 ## Engine
 
 - **Reels and carousels are built in `tools/remotion/`** (React + Remotion, rendered in Chromium). Real web typography, proper Arabic shaping, springs, masks, blur, depth, grain. The old PIL renderers (`render*.py`, `carousel.py`) are legacy: use them only as a fallback.
