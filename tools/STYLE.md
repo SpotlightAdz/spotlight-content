@@ -54,6 +54,12 @@ The bar: every post should look like it came from a top agency's own account, no
 - **Render at `--concurrency=1`** (3 Dec 2026): with 2 parallel tabs, Remotion's shared-memory capture returned ~100 corrupted frames per reel (a tiled copy of the frame's top-left corner, one frame at a time). Check every render with `python3 tools/glitchcheck.py <mp4>` (flags single frames that differ from both neighbours while the neighbours match); it must print an empty list.
 - Metricool: two networks per post count twice against the plan's monthly post limit. If posts come back with "You have reached your Metricool account limit", stop and tell the owner; don't keep creating posts that will fail.
 
+## 3D device mockups (4 Dec 2026)
+
+- `src/three/devices.tsx`: `FlagshipPhone` (metal frame, pill cutout, square camera island), `AndroidPhone` (punch-hole, flat sides, camera bar), `Laptop` (`open` 0..1 animates the lid on its hinge), `Monitor` (desktop all-in-one on a stand). All take `screen` = a texture from `useCanvasTexture` (draw any UI, Arabic works via canvas `direction = "rtl"`), plus `position`, `rotation`, `scale`: spin with `rotation={[0, t * 1.2, 0]}`, open a laptop with `open={interpolate(...)}`. Put them inside `<Stage3D>` (add `shadows` + `<Floor>` for a contact shadow). Demo: `Devices3D` composition in `src/lab/`.
+- They are generic modern devices on purpose: no Apple/Samsung logos and no exact replica of a real product's design. Say "iPhone" in copy only when it matters; the model stays generic.
+- Use one device per shot as the hero (DIRECTION.md: one hero, ≤ 3 elements), with a slow eased spin or a single camera push, not several devices spinning at once (the demo shows all four only to check them).
+
 ## Mixed-media montage (owner's direction, 15 Nov 2026): switch medium every scene
 
 The owner wants reels where the viewer never gets bored: **each scene uses a different medium**, all inside the Sunlit look. Reference: `src/reels/BchhalMontage.tsx`.
