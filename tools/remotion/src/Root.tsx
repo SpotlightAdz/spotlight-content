@@ -17,6 +17,7 @@ import { FxTest } from "./lab/FxTest";
 import { Devices3D } from "./lab/Devices3D";
 import { IPhoneTest } from "./lab/IPhoneTest";
 import { GLBInspect } from "./lab/GLBInspect";
+import { MacTest } from "./lab/MacTest";
 import { Look3D } from "./three/Look3D";
 import { BchhalMontage } from "./reels/BchhalMontage";
 import R4m from "./reels/R4m.json";
@@ -94,5 +95,6 @@ export const Root: React.FC = () => (
     <Composition id="Devices3D" component={Devices3D} durationInFrames={180} fps={30} width={1080} height={1920} />
     <Composition id="IPhoneTest" component={IPhoneTest} durationInFrames={150} fps={30} width={1080} height={1920} />
     <Composition id="GLBInspect" component={GLBInspect} durationInFrames={1} fps={30} width={1600} height={2000} defaultProps={{ file: "models/iphone15promax.glb" }} />
+    <Composition id="MacTest" component={MacTest} durationInFrames={150} fps={30} width={1080} height={1920} />
   </>
 );

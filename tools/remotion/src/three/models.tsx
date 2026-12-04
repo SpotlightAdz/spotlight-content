@@ -24,9 +24,9 @@ export const useGLB = (file: string) => {
 
 // A loaded device model, normalised to `height` world units and centred. The screen mesh (by node name) shows `screen`.
 // `tint` recolours the body materials except those listed in `keep` (lenses, glass, screen…).
-export const GLBDevice: React.FC<{ gltf: GLTF; screenNode?: string; screen?: THREE.Texture | null; height?: number; tint?: string; keep?: string[]; hide?: string[];
+export const GLBDevice: React.FC<{ gltf: GLTF; screenNode?: string; screen?: THREE.Texture | null; height?: number; tint?: string; keep?: string[]; hide?: string[]; hinge?: { node: string; angle: number };
   position?: [number, number, number]; rotation?: [number, number, number]; scale?: number }> =
-  ({ gltf, screenNode, screen, height = 4, tint, keep = [], hide = [], position = [0, 0, 0], rotation = [0, 0, 0], scale = 1 }) => {
+  ({ gltf, screenNode, screen, height = 4, tint, keep = [], hide = [], hinge, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1 }) => {
     const { obj, k } = useMemo(() => {
       const obj = gltf.scene.clone(true);
       obj.traverse((o: any) => {
@@ -47,5 +47,6 @@ export const GLBDevice: React.FC<{ gltf: GLTF; screenNode?: string; screen?: THR
       const m = obj.getObjectByName(screenNode) as THREE.Mesh | undefined;
       if (m) { m.material = new THREE.MeshBasicMaterial({ map: screen ?? null, color: screen ? "#ffffff" : "#050507", toneMapped: false }); }
     }, [obj, screenNode, screen]);
+    if (hinge) { const h = obj.getObjectByName(hinge.node); if (h) h.rotation.x = hinge.angle; }
     return <group position={position} rotation={rotation} scale={scale * k}><primitive object={obj} /></group>;
   };
