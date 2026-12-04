@@ -15,6 +15,8 @@ import R5 from "./reels/R5.json";
 import { CaptionFormula, CAPTION_SLIDES, PackQuiz, PACK_SLIDES } from "./carousels/W3Carousels";
 import { FxTest } from "./lab/FxTest";
 import { Devices3D } from "./lab/Devices3D";
+import { IPhoneTest } from "./lab/IPhoneTest";
+import { GLBInspect } from "./lab/GLBInspect";
 import { Look3D } from "./three/Look3D";
 import { BchhalMontage } from "./reels/BchhalMontage";
 import R4m from "./reels/R4m.json";
@@ -90,5 +92,7 @@ export const Root: React.FC = () => (
     <Composition id="BrandKit" component={BrandKit} durationInFrames={BRANDKIT_SLIDES} fps={30} width={1080} height={1350} />
     <Composition id="SystemsCase" component={SystemsCase} durationInFrames={SYSTEMS_SLIDES} fps={30} width={1080} height={1350} />
     <Composition id="Devices3D" component={Devices3D} durationInFrames={180} fps={30} width={1080} height={1920} />
+    <Composition id="IPhoneTest" component={IPhoneTest} durationInFrames={150} fps={30} width={1080} height={1920} />
+    <Composition id="GLBInspect" component={GLBInspect} durationInFrames={1} fps={30} width={1600} height={2000} defaultProps={{ file: "models/iphone15promax.glb" }} />
   </>
 );
