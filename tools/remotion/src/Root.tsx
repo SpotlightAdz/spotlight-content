@@ -56,6 +56,17 @@ import U4 from "./reels/U4.json";
 import { VipPack } from "./reels/VipPack";
 import U5 from "./reels/U5.json";
 import { BrandKit, BRANDKIT_SLIDES, SystemsCase, SYSTEMS_SLIDES } from "./carousels/D2Carousels";
+import { Plan2027, PLAN27_SLIDES, BoostSigns, BOOST_SLIDES } from "./carousels/D3Carousels";
+import { WebLeave } from "./reels/WebLeave";
+import V1 from "./reels/V1.json";
+import { AboujoudTwo } from "./reels/AboujoudTwo";
+import V2 from "./reels/V2.json";
+import { BriefQs } from "./reels/BriefQs";
+import V3 from "./reels/V3.json";
+import { PovViews } from "./reels/PovViews";
+import V4 from "./reels/V4.json";
+import { AuditOffer } from "./reels/AuditOffer";
+import V5 from "./reels/V5.json";
 
 export const Root: React.FC = () => (
   <>
@@ -92,6 +103,13 @@ export const Root: React.FC = () => (
     <Composition id="VipPack" component={VipPack} durationInFrames={Math.round(U5.total * 30)} fps={30} width={1080} height={1920} />
     <Composition id="BrandKit" component={BrandKit} durationInFrames={BRANDKIT_SLIDES} fps={30} width={1080} height={1350} />
     <Composition id="SystemsCase" component={SystemsCase} durationInFrames={SYSTEMS_SLIDES} fps={30} width={1080} height={1350} />
+    <Composition id="WebLeave" component={WebLeave} durationInFrames={Math.round(V1.total * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="AboujoudTwo" component={AboujoudTwo} durationInFrames={Math.round(V2.total * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="BriefQs" component={BriefQs} durationInFrames={Math.round(V3.total * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="PovViews" component={PovViews} durationInFrames={Math.round(V4.total * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="AuditOffer" component={AuditOffer} durationInFrames={Math.round(V5.total * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="Plan2027" component={Plan2027} durationInFrames={PLAN27_SLIDES} fps={30} width={1080} height={1350} />
+    <Composition id="BoostSigns" component={BoostSigns} durationInFrames={BOOST_SLIDES} fps={30} width={1080} height={1350} />
     <Composition id="Devices3D" component={Devices3D} durationInFrames={180} fps={30} width={1080} height={1920} />
     <Composition id="IPhoneTest" component={IPhoneTest} durationInFrames={150} fps={30} width={1080} height={1920} />
     <Composition id="GLBInspect" component={GLBInspect} durationInFrames={1} fps={30} width={1600} height={2000} defaultProps={{ file: "models/iphone15promax.glb" }} />

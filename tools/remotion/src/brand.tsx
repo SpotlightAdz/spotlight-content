@@ -650,3 +650,95 @@ export const PassCard: React.FC<{ p: number; title: string; sub?: string; tilt?:
     </div>
   );
 };
+
+// =====================================================================
+// v8 kit (10 Dec 2026): loading states, reel insights, comment rows, route map, question card.
+// =====================================================================
+
+// Loading ring (web/app "still loading" beats). spin in turns per second.
+export const Spinner: React.FC<{ size?: number; color?: string; sw?: number; spin?: number }> = ({ size = 120, color = C.pink, sw = 10, spin = 1.2 }) => {
+  const f = useCurrentFrame();
+  const r = (size - sw) / 2; const c = 2 * Math.PI * r;
+  return (
+    <svg width={size} height={size} style={{ transform: `rotate(${(f / 30) * spin * 360}deg)` }}>
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(26,18,34,.1)" strokeWidth={sw} />
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={sw} strokeLinecap="round" strokeDasharray={`${c * 0.28} ${c}`} />
+    </svg>
+  );
+};
+
+// Thin progress bar that crawls and stalls (p 0..1 = fill). Use under a browser URL bar.
+export const LoadBar: React.FC<{ p: number; w: number; color?: string }> = ({ p, w, color = C.pink }) => (
+  <div style={{ width: w, height: 8, borderRadius: 4, background: "rgba(26,18,34,.08)", overflow: "hidden" }}>
+    <div style={{ width: `${Math.max(0, Math.min(1, p)) * 100}%`, height: "100%", borderRadius: 4, background: color }} />
+  </div>
+);
+
+// Reel insights row (views / likes / comments / sends) as on an Instagram reel. values are display strings.
+export const InsightRow: React.FC<{ values: [string, string, string, string]; dark?: boolean; size?: number; hi?: number }> = ({ values, dark = true, size = 40, hi = -1 }) => {
+  const icons = ["eye", "heart", "chat", "send"];
+  const ink = dark ? "#fff" : C.ink;
+  return (
+    <div dir="ltr" style={{ display: "flex", justifyContent: "space-around", alignItems: "center", gap: size * 0.6 }}>
+      {icons.map((ic, i) => (
+        <div key={ic} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: size * 0.2 }}>
+          <LineIcon name={ic} size={size * 1.1} color={i === hi ? C.pink : ink} sw={2} />
+          <span style={{ fontFamily: SG, fontWeight: 700, fontSize: size * 0.8, color: i === hi ? C.pink : ink, fontVariantNumeric: "tabular-nums" }}>{values[i]}</span>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+// One Instagram-style comment line (avatar dot, handle, Darija text, optional "reply" state).
+export const CommentRow: React.FC<{ p: number; handle: string; text: string; replied?: number; dark?: boolean; size?: number; color?: string }> = ({ p, handle, text, replied = 0, dark = true, size = 28, color = C.pink }) => (
+  <div style={{ display: "flex", gap: 16, alignItems: "flex-start", opacity: p, transform: `translateY(${(1 - p) * 30}px)` }}>
+    <div style={{ width: size * 1.6, height: size * 1.6, borderRadius: size, background: color, flexShrink: 0 }} />
+    <div style={{ flex: 1 }}>
+      <div dir="ltr" style={{ fontFamily: SG, fontWeight: 700, fontSize: size * 0.8, color: dark ? "rgba(255,255,255,.7)" : C.muted }}>{handle}</div>
+      <div dir="rtl" style={{ fontFamily: AR, fontWeight: 500, fontSize: size, lineHeight: 1.35, color: dark ? "#fff" : C.ink, textAlign: "right" }}>{text}</div>
+      {replied > 0 && <div dir="rtl" style={{ marginTop: 6, fontFamily: AR, fontWeight: 600, fontSize: size * 0.75, color: C.green, opacity: replied, textAlign: "right" }}>تجاوب ✓</div>}
+    </div>
+  </div>
+);
+
+// Flat illustrated town map with two pins and a dashed route that draws itself (p 0..1). Local businesses, "second shop", delivery.
+export const RouteMap: React.FC<{ w?: number; h?: number; p: number; pinB?: number; a?: [number, number]; b?: [number, number]; labels?: [string, string] }> =
+  ({ w = 900, h = 760, p, pinB = 1, a = [0.24, 0.72], b = [0.76, 0.26], labels }) => {
+    const f = useCurrentFrame();
+    const ax = a[0] * w, ay = a[1] * h, bx = b[0] * w, by = b[1] * h;
+    const d = `M${ax} ${ay} C ${ax} ${ay - h * 0.32}, ${bx - w * 0.3} ${by + h * 0.05}, ${bx} ${by}`;
+    const blocks = [...Array(12)].map((_, i) => ({ x: (i % 4) * (w / 4) + 26, y: Math.floor(i / 4) * (h / 3) + 26, ww: w / 4 - 52, hh: h / 3 - 52 }));
+    const Pin: React.FC<{ x: number; y: number; s: number; color: string; label?: string }> = ({ x, y, s, color, label }) => (
+      <g transform={`translate(${x} ${y - (1 - s) * 60}) scale(${s})`} opacity={Math.min(1, s * 1.5)}>
+        <ellipse cx={0} cy={6} rx={26} ry={9} fill="rgba(26,18,34,.18)" />
+        <path d="M0 0 C -40 -50 -40 -100 0 -100 C 40 -100 40 -50 0 0Z" fill={color} stroke={C.ink} strokeWidth={5} />
+        <circle cx={0} cy={-66} r={15} fill="#fff" />
+        {label && <text x={0} y={-118} textAnchor="middle" fontFamily="Space Grotesk" fontWeight={700} fontSize={56} fill={C.ink}>{label}</text>}
+      </g>
+    );
+    return (
+      <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ overflow: "visible" }}>
+        <rect x={0} y={0} width={w} height={h} rx={40} fill="#FFF8F0" stroke={C.ink} strokeWidth={5} />
+        {blocks.map((k, i) => <rect key={i} x={k.x} y={k.y} width={k.ww} height={k.hh} rx={18} fill={i % 5 === 2 ? "#D9EED8" : "#F1E4D4"} />)}
+        <path d={d} fill="none" stroke="rgba(26,18,34,.12)" strokeWidth={14} strokeLinecap="round" />
+        <path d={d} fill="none" stroke={C.pink} strokeWidth={10} strokeLinecap="round" strokeDasharray="1 0" pathLength={1} style={{ strokeDasharray: `${p} 1` }} />
+        <circle cx={ax} cy={ay} r={10 + Math.sin(f / 8) * 2} fill={C.pink} opacity={0.3} />
+        <Pin x={ax} y={ay} s={1} color={C.yel} label={labels?.[0]} />
+        <Pin x={bx} y={by} s={pinB} color={C.pink} label={labels?.[1]} />
+      </svg>
+    );
+  };
+
+// Index card with a big number and a question (brief / onboarding / FAQ beats). Paper look, slight rotation.
+export const QCard: React.FC<{ n: string; q: string; p: number; rot?: number; w?: number; accent?: string }> = ({ n, q, p, rot = -2, w = 820, accent = C.pink }) => (
+  <div style={{ width: w, padding: "40px 48px 46px", borderRadius: 26, background: "#FFFDF8", border: `4px solid ${C.ink}`, boxShadow: "10px 12px 0 rgba(26,18,34,.14)",
+    opacity: Math.min(1, p * 1.5), transform: `rotate(${rot * p}deg) translateY(${(1 - p) * 90}px) scale(${0.92 + 0.08 * p})`,
+    backgroundImage: "repeating-linear-gradient(0deg, transparent 0 62px, rgba(34,211,238,.18) 62px 64px)" }}>
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+      <span style={{ fontFamily: SG, fontWeight: 700, fontSize: 64, color: accent }}>{n}</span>
+      <span style={{ fontFamily: AR, fontWeight: 700, fontSize: 90, color: C.ink, opacity: 0.12 }}>؟</span>
+    </div>
+    <div dir="rtl" style={{ marginTop: 10, fontFamily: AR, fontWeight: 700, fontSize: 64, lineHeight: 1.3, color: C.ink, textAlign: "right" }}>{q}</div>
+  </div>
+);

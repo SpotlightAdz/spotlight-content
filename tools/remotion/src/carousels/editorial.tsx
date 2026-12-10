@@ -59,3 +59,40 @@ export const PaperStep: React.FC<{ series: string; i: number; n: number; kicker:
 export const CtaPill: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <div dir="rtl" style={{ display: "inline-block", padding: "30px 64px", borderRadius: 999, background: AURORA, fontFamily: AR, fontWeight: 700, fontSize: 54, color: "#fff", boxShadow: "0 30px 80px rgba(255,45,122,.4)" }}>{children}</div>
 );
+
+// Second-cover slide (slide 2): kicker, 2-line headline (2nd line gradient), rule, short paragraph. Must make sense alone (Instagram re-serves it).
+export const SecondCover: React.FC<{ series: string; i: number; n: number; kicker?: string; l1: string; l2: string; body: string; size?: number }> = ({ series, i, n, kicker = "WHY IT MATTERS", l1, l2, body, size = 96 }) => (
+  <AbsoluteFill style={{ background: PAPER }}>
+    <Header series={series} i={i} n={n} />
+    <div dir="rtl" style={{ position: "absolute", top: 210, left: 90, right: 90, fontFamily: AR, color: INK }}>
+      <div style={{ fontFamily: SG, fontWeight: 700, fontSize: 30, letterSpacing: 4 }}><Grad g={HOT}>{kicker}</Grad></div>
+      <div style={{ fontWeight: 700, fontSize: size, lineHeight: 1.2, marginTop: 16 }}>{l1}</div>
+      <div style={{ fontWeight: 700, fontSize: size, lineHeight: 1.2 }}><Grad g={HOT}>{l2}</Grad></div>
+      <div style={{ height: 2, background: "rgba(18,16,24,.15)", margin: "44px 0 34px" }} />
+      <div style={{ fontWeight: 500, fontSize: 46, lineHeight: 1.6, color: "#3b3742" }}>{nbsp(body)}</div>
+    </div>
+    <Footer swipe /><Grain o={0.05} />
+  </AbsoluteFill>
+);
+
+// Checklist slide (save cue): title + rows of empty boxes with an icon each + a pink save line.
+export const ChecklistSlide: React.FC<{ series: string; i: number; n: number; title: string; rows: { t: string; ic: string }[]; save: string; kicker?: string }> = ({ series, i, n, title, rows, save, kicker = "CHECKLIST" }) => (
+  <AbsoluteFill style={{ background: PAPER }}>
+    <Header series={series} i={i} n={n} />
+    <div dir="rtl" style={{ position: "absolute", top: 200, left: 90, right: 90, fontFamily: AR, color: INK }}>
+      <div style={{ fontFamily: SG, fontWeight: 700, fontSize: 30, letterSpacing: 4 }}><Grad g={HOT}>{kicker}</Grad></div>
+      <div style={{ fontWeight: 700, fontSize: 80, lineHeight: 1.2, marginTop: 14 }}>{title}</div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 18, marginTop: 40 }}>
+        {rows.map((s, k) => (
+          <div key={k} style={{ display: "flex", alignItems: "center", gap: 22, paddingBottom: 16, borderBottom: "2px solid rgba(18,16,24,.1)" }}>
+            <div style={{ width: 54, height: 54, borderRadius: 14, border: `4px solid ${INK}`, flexShrink: 0 }} />
+            <span style={{ fontWeight: 700, fontSize: rows.length > 6 ? 42 : 48 }}>{s.t}</span>
+            <span style={{ marginRight: "auto" }}><LineIcon name={s.ic} size={40} color={SOFT} /></span>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div dir="rtl" style={{ position: "absolute", bottom: 150, left: 90, right: 90, display: "flex", alignItems: "center", gap: 12, fontFamily: AR, fontWeight: 700, fontSize: 36, color: C.pink }}><LineIcon name="save" size={36} color={C.pink} />{save}</div>
+    <Footer /><Grain o={0.05} />
+  </AbsoluteFill>
+);

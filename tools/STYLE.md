@@ -54,6 +54,16 @@ The bar: every post should look like it came from a top agency's own account, no
 - **Render at `--concurrency=1`** (3 Dec 2026): with 2 parallel tabs, Remotion's shared-memory capture returned ~100 corrupted frames per reel (a tiled copy of the frame's top-left corner, one frame at a time). Check every render with `python3 tools/glitchcheck.py <mp4>` (flags single frames that differ from both neighbours while the neighbours match); it must print an empty list.
 - Metricool: two networks per post count twice against the plan's monthly post limit. If posts come back with "You have reached your Metricool account limit", stop and tell the owner; don't keep creating posts that will fail.
 
+## v8 kit (10 Dec 2026)
+
+- `brand.tsx`: `Spinner` (loading ring: slow site / app beats), `LoadBar` (crawling progress bar that stalls), `InsightRow` (reel insights: views / likes / comments / sends, one value highlighted), `CommentRow` (Instagram comment with handle, Darija text and an optional green "تجاوب ✓" reply state), `RouteMap` (flat illustrated town map, two pins, route draws itself with `p`: second shop, delivery, "find us"), `QCard` (lined index card with a big number + question: briefs, FAQs, onboarding).
+- `carousels/editorial.tsx`: `SecondCover` (slide-2 second cover: kicker, 2-line headline, paragraph) and `ChecklistSlide` (save-cue checklist with icons). Use them instead of re-writing those slides inline.
+- Dec w3 reels: `WebLeave` (web product: why visitors leave in 3 s), `AboujoudTwo` (result: map hook, 3D "+400%", paper storefronts, likes vs people), `BriefQs` (BTS: 4 brief questions, dot-field audience, chat → reel covers, toggles), `PovViews` (POV: refreshing views; first hour = reply), `AuditOffer` (free profile audit, 3D "2027", typed comment, profile zones). Carousels in `src/carousels/D3Carousels.tsx` (`Plan2027`, `BoostSigns`).
+- Long Darija lines that must stay on one line (CTA sub-lines of ~28 characters): a plain div at 58–64 px with `whiteSpace: nowrap`; `FitLine` and 70 px still clipped both edges in stills.
+- The `wave` pose reads as a face-palm at small scale (the hand crosses the face): use `coffee` or `phone` for happy CTA characters.
+- Speko `audio_transcribe` sometimes returns only a few words for a clip (and returns the same truncated result on retry). Then build `trans/<id>.json` from `ffmpeg silencedetect` (noise -38 dB, d 0.18) speech segments, splitting each phrase's words by character length, and run `align.py` as usual.
+- Hero3DText on cream: pale yellow (`C.yel`) has too little contrast; use `C.ora` or pink for the number.
+
 ## 3D device mockups (4 Dec 2026)
 
 - `src/three/devices.tsx`: `FlagshipPhone` (metal frame, pill cutout, square camera island), `AndroidPhone` (punch-hole, flat sides, camera bar), `Laptop` (`open` 0..1 animates the lid on its hinge), `Monitor` (desktop all-in-one on a stand). All take `screen` = a texture from `useCanvasTexture` (draw any UI, Arabic works via canvas `direction = "rtl"`), plus `position`, `rotation`, `scale`: spin with `rotation={[0, t * 1.2, 0]}`, open a laptop with `open={interpolate(...)}`. Put them inside `<Stage3D>` (add `shadows` + `<Floor>` for a contact shadow). Demo: `Devices3D` composition in `src/lab/`.
