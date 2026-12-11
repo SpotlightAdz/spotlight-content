@@ -109,3 +109,8 @@ The owner judged the Dec w3 reels "mid". Measured with `motionmaxxing/scripts/lo
 2. Build the hardest beat first; stills; look.
 3. Draft render at half scale → `look.py` → **two critics** (motion + design, `motion-critique/critique.md`), default reject → fix → repeat until motion is inside the human band and both accept.
 4. Sound to picture (rules above), final render, `look.py --expect-audio` again, numbers into the reel's header comment.
+
+### Owner decisions (11 Dec 2026)
+- **Switch fully** to the motionmaxxing rules: no chrome (progress bar, brand chip, scene index), no kicker chips, no Backdrop3D blobs, no "new medium every scene". One connected world per reel, a carried object across cuts, one camera group. Keep the Sunlit palette, Darija VO and captions (now `Captions band`: solid ink band, hidden while a kinetic word is on screen).
+- **Music = Instagram's licensed audio** through Metricool `instagramData.audioConfiguration` (`audioVolume` 15, `videoVolume` 100); the baked mix is voice + real SFX only (`mix8.py`). Search terms return candidate lists; pass the numeric `audioId`. Facebook gets the voice + SFX mix.
+- Reference build: `src/reels/WebLeaveFilm.tsx` + `src/film/motion.ts`. Its look.py: motion 2.2 (light page; both critics accepted 2–3 for this look), G0/G2/G3 pass, cut-to-sound sync 57%, −14.0 LUFS, −3.0 dBTP. The two critics' round-1 notes that made the biggest difference: keep the page magnified (s ≥ 1.3) so its edges never show, make the thumb cause every scroll, never let a beat sit still > 1 s, end on the page itself (no web-footer CTA).
