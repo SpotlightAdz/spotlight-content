@@ -110,22 +110,24 @@ export const Kinetic: React.FC<{ words: string[]; start: number; step?: number; 
 
 // ---------- synced captions: phrase on screen, active word lit ----------
 export type Word = { t: string; s: number; e: number };
-export const Captions: React.FC<{ lines: Word[][]; y?: number; hide?: (t: number) => boolean }> = ({ lines, y = 1300, hide }) => {
+export const Captions: React.FC<{ lines: Word[][]; y?: number; hide?: (t: number) => boolean; dark?: (t: number) => boolean; band?: boolean }> = ({ lines, y = 1300, hide, dark, band }) => {
   const f = useCurrentFrame(); const t = f / 30;
   const li = lines.findIndex((l, i) => t >= l[0].s - 0.05 && (i === lines.length - 1 || t < lines[i + 1][0].s - 0.05));
   if (li < 0 || (hide && hide(t))) return null;
   const line = lines[li];
+  const dk = band || (dark ? dark(t) : false);
   const pop = at(f, line[0].s * 30 - 2, 8);
   return (
     <div dir="rtl" style={{ position: "absolute", top: y, left: 60, right: 60, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "6px 16px",
+      ...(band ? { left: "50%", right: "auto", translate: "-50% 0", flexWrap: "nowrap", padding: "10px 14px", borderRadius: 30, background: "rgba(26,18,34,.86)", boxShadow: "0 18px 40px rgba(0,0,0,.25)" } : {}),
       transform: `translateY(${(1 - pop) * 24}px) scale(${0.96 + 0.04 * pop})`, opacity: pop }}>
       {line.map((w, i) => {
         const active = t >= w.s && t < (line[i + 1]?.s ?? w.e + 0.4);
         const said = t >= w.s;
         return (
           <span key={i} style={{ fontFamily: AR, fontWeight: 700, fontSize: 62, lineHeight: 1.3, padding: "2px 18px 10px", borderRadius: 18,
-            color: active ? "#fff" : said ? C.ink : "rgba(26,18,34,.32)", background: active ? AURORA : "transparent",
-            boxShadow: active ? "0 10px 30px rgba(255,45,122,.30)" : "none", textShadow: active ? "0 1px 2px rgba(0,0,0,.18)" : "0 2px 18px rgba(255,248,240,.9)" }}>{w.t}</span>
+            color: active ? "#fff" : dk ? (said ? "#fff" : "rgba(255,255,255,.4)") : said ? C.ink : "rgba(26,18,34,.32)", background: active ? AURORA : "transparent",
+            boxShadow: active ? "0 10px 30px rgba(255,45,122,.30)" : "none", textShadow: active ? "0 1px 2px rgba(0,0,0,.18)" : dk ? "0 2px 18px rgba(0,0,0,.6)" : "0 2px 18px rgba(255,248,240,.9)" }}>{w.t}</span>
         );
       })}
     </div>

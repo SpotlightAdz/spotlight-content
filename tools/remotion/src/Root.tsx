@@ -57,6 +57,8 @@ import { VipPack } from "./reels/VipPack";
 import U5 from "./reels/U5.json";
 import { BrandKit, BRANDKIT_SLIDES, SystemsCase, SYSTEMS_SLIDES } from "./carousels/D2Carousels";
 import { Plan2027, PLAN27_SLIDES, BoostSigns, BOOST_SLIDES } from "./carousels/D3Carousels";
+import { WebLeaveFilm } from "./reels/WebLeaveFilm";
+import V1F from "./reels/V1F.json";
 import { WebLeave } from "./reels/WebLeave";
 import V1 from "./reels/V1.json";
 import { AboujoudTwo } from "./reels/AboujoudTwo";
@@ -110,6 +112,7 @@ export const Root: React.FC = () => (
     <Composition id="AuditOffer" component={AuditOffer} durationInFrames={Math.round(V5.total * 30)} fps={30} width={1080} height={1920} />
     <Composition id="Plan2027" component={Plan2027} durationInFrames={PLAN27_SLIDES} fps={30} width={1080} height={1350} />
     <Composition id="BoostSigns" component={BoostSigns} durationInFrames={BOOST_SLIDES} fps={30} width={1080} height={1350} />
+    <Composition id="WebLeaveFilm" component={WebLeaveFilm} durationInFrames={Math.round(V1F.total * 30)} fps={30} width={1080} height={1920} />
     <Composition id="Devices3D" component={Devices3D} durationInFrames={180} fps={30} width={1080} height={1920} />
     <Composition id="IPhoneTest" component={IPhoneTest} durationInFrames={150} fps={30} width={1080} height={1920} />
     <Composition id="GLBInspect" component={GLBInspect} durationInFrames={1} fps={30} width={1600} height={2000} defaultProps={{ file: "models/iphone15promax.glb" }} />
