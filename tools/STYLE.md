@@ -4,6 +4,8 @@ The bar: every post should look like it came from a top agency's own account, no
 
 ## Direction (read first)
 
+- **11 Dec 2026 upgrade:** `tools/skills/DIRECTION.md` section 6 adds measured motion (motionmaxxing + `look.py` gates: our reels measured 0.7–1.0 motion vs 4.4–9.8 for human films), real CC0 sound (`tools/sfx/cc0-library`) and the mandatory draft → look.py → two-critic loop. Where it conflicts with older rules below (chrome, kicker chips, a new medium every scene, toy 3D backdrop, long CTA hold), the owner decides; see the open questions in DIRECTION.md.
+
 - **`tools/skills/DIRECTION.md` is the judgment layer above this file**: the per-reel direction brief (tone cell, motion language, energy map, colour chapters), one hero and ≤ 3 elements per shot, depth layers, one camera move per beat, text read time, pacing, sound, and the two-critic default-reject review. Read it before scripting every reel and again before the full render. The vendored skills it draws on live in `tools/skills/` (motion-direction, video-editor, lottie-motion, cinematic-film, howseen-motion, awesome-video-skills).
 
 ## Engine

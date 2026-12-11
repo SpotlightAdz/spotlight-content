@@ -80,3 +80,32 @@ Both start from "reject" and must name what would make them accept. Fix, re-rend
 compare side by side with the current reference reel (the "dreamworld" AI-script reel the owner shared on
 4 Dec 2026: dreamy plates, text between depth layers, design-tool chips, one idea per beat). If ours looks
 busier or flatter, it is not done.
+
+## 6. Upgrade, 11 Dec 2026: measured motion + real sound (read this first now)
+
+The owner judged the Dec w3 reels "mid". Measured with `motionmaxxing/scripts/look.py`, they average **0.7–1.0/255 frame-to-frame motion; human-made films sit at 4.4–9.8** (median 6.8). Most of our cuts are not even detected as cuts (same cream ground, whip + flash blur them together). So: too static, too slide-like, scenes assembled instead of connected. New vendored skills (licences in each folder):
+
+| Folder | Licence | Use it for |
+|---|---|---|
+| `motionmaxxing/` | Apache-2.0 | **The judgment + craft laws + gates.** Read `SKILL.md` (never-ship list, 12 craft laws, gates G0–G5) and `references/motion.md` (12 measured eases, land fast/long tail, arrive from oversize), `transitions.md` (carried objects, T15 ground flips by act), `type.md` (words at speech rhythm, the key word acts out its meaning), `world.md` (ground + light + depth), `slop.md`. Measured on 16:9 films; 9:16 numbers are practice. Its HyperFrames/GSAP runtime is NOT vendored: we build in Remotion. |
+| `motionmaxxing/scripts/look.py` | Apache-2.0 | Run on every draft and final: `python3 -I tools/skills/motionmaxxing/scripts/look.py <mp4> --out <dir> --expect <s> --expect-audio`. Gates G0/G2/G3 + motion band + cut-to-sound sync. Quote the numbers; motion below 4.4 = not done. |
+| `iart-motion/` | MIT | `explainer-video` ("a film, not slides": subject fills ~80% of the width, one stage), `talking-head-b-roll` (for the owner's camera footage), refreshed `motion-art-direction`, `animation-principles`. |
+| `claude-motion/` | MIT | Remotion-native: persistent objects instead of cuts, overlapping scenes, velocity motion trails, `review-loop`. `lib.ts` = helpers. |
+| `arabic-motion/` | MIT | Arabic RTL: kashida/tatweel for emphasis, never letter-space Arabic, "kinetic collage" camera across one big canvas, iris + directional-blur push transitions (Remotion templates). |
+| `video-motion-craft/` | MIT (+Apache parts) | `motion-laws.md` ("the first version is always one notch too fast"), shot vocabulary, beat sync, review checklist. |
+| `motion-critique/critique.md` | MIT | The critic prompt for the two-critic review (section 5). |
+| `sound/add-sound/` | MIT | How to source real music/SFX (Openverse: CC0/CC-BY only, verify per file, CREDITS) and edit it to picture (`references/craft.md`). Openverse/Freesound hosts are blocked by this workspace's network allowlist until the owner allows them. |
+| `../sfx/cc0-library/` | CC0 per file (`LICENSES.md`, `catalog.json`), code MIT | 113 SFX (real Kenney/OGA recordings: impacts, paper, coins, keys, stamps, pops) + 15 CC0 music tracks, pre-measured (SFX −22 LUFS, music −16 LUFS). |
+
+### Sound rules (from the sound skills, replacing mix7's flat ducking)
+1. Real recorded SFX from `sfx/cc0-library` before synth; real music (CC0 library, or Instagram licensed audio via Metricool `audioConfiguration` with a VO-only mix) before the synth bed.
+2. Music sits 18–20 dB under the voice and ducks a further 6–12 dB only while the voice speaks (attack 10–50 ms, release 250–700 ms); SFX duck ~9 dB under speech or sit in the pauses.
+3. Peak targets by sound type: hit −4, whoosh −9, riser −12, click/pop −14, ambience −24 dBFS; match loudness within a type.
+4. Place fast sounds by their arrival (first 60 ms within 6 dB of peak), risers by their end on the cut frame; sync within ±2 frames. Vary repeats ±1–3 semitones and ±1.5 dB. 1–3 hero hits per reel, silence before the hit.
+5. Edit music to picture: drum entry on the first big cut, cuts on hard cuts with 10–20 ms fades, end on the track's own tail. Master −14 LUFS, ≤ −1 dBTP, re-measured after the AAC encode.
+
+### The loop, every reel (no skipping)
+1. Direction brief (section 1) + motionmaxxing's "every beat buys one belief" table + the screenshot-worthy hero moment.
+2. Build the hardest beat first; stills; look.
+3. Draft render at half scale → `look.py` → **two critics** (motion + design, `motion-critique/critique.md`), default reject → fix → repeat until motion is inside the human band and both accept.
+4. Sound to picture (rules above), final render, `look.py --expect-audio` again, numbers into the reel's header comment.
